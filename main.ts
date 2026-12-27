@@ -96,6 +96,10 @@ await runBars({
 
     // Trailing stops, checked every bar.
     const forceSell = new Set<string>();
+    for (const [symbol, s] of syms) {
+      const p = state.positions.get(symbol);
+      if (!p || p.qty === 0n) s.peak = 0;
+    }
     for (const [symbol, pos] of state.positions) {
       const s = stateOf(symbol);
       const close = s.closes[s.closes.length - 1] ?? 0;
@@ -116,7 +120,7 @@ await runBars({
       if (filledTrades < 10 && seq >= 40 && seq % 4 === 0) {
         for (const symbol of state.symbols.keys()) {
           const room = Number(state.weightRoom(symbol));
-          if (room > 200 && Number(state.cash) > 500_000_000) {
+          if (room > 200_000_000 && Number(state.cash) > 500_000_000) {
             return [{ side: 'buy', symbol, notional_quote_units: 70_000_000n, max_slippage_bps: 300 }];
           }
         }

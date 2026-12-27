@@ -82,7 +82,7 @@ export function cappedWeights(
   if (picks.length === 0) return out;
   let remaining = exposure;
   let pool = picks.slice();
-  for (let pass = 0; pass < 3 && pool.length > 0; pass++) {
+  for (let pass = 0; pass < 8 && pool.length > 0; pass++) {
     const invSum = pool.reduce((a, p) => a + 1 / p.vol, 0);
     const next: typeof pool = [];
     let cappedAny = false;
